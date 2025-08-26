@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ 'Edit Stock' if stock else 'New Stock' }}</h3>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.ticker.label }} {{ form.ticker(class="form-control") }}</div>
+  <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+  <div class="mb-3">{{ form.sector.label }} {{ form.sector(class="form-control") }}</div>
+  <div class="mb-3">{{ form.price.label }} {{ form.price(class="form-control") }}</div>
+  <div class="mb-3">{{ form.description.label }} {{ form.description(class="form-control", rows="4") }}</div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

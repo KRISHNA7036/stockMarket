@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ 'Edit User' if user else 'New User' }}</h3>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.email.label }} {{ form.email(class="form-control") }}</div>
+  <div class="mb-3">{{ form.username.label }} {{ form.username(class="form-control") }}</div>
+  <div class="mb-3">{{ form.role.label }} {{ form.role(class="form-select") }}</div>
+  <div class="mb-3 form-check">{{ form.approved(class="form-check-input") }} {{ form.approved.label }}</div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

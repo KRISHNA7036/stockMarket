@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>My Dashboard</h3>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5>Holdings</h5>
+        <table class="table table-sm">
+          <tr><th>Ticker</th><th>Name</th><th>Qty</th><th>Price</th><th>Value</th></tr>
+          {% for h in holdings %}
+          <tr>
+            <td>{{ h.ticker }}</td>
+            <td>{{ h.name }}</td>
+            <td>{{ h.qty }}</td>
+            <td>{{ '%.2f'|format(h.price) }}</td>
+            <td>{{ '%.2f'|format(h.qty * h.price) }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5>Recent Transactions</h5>
+        <table class="table table-sm">
+          <tr><th>Time</th><th>Stock</th><th>Side</th><th>Qty</th><th>Price</th></tr>
+          {% for t in txs %}
+          <tr>
+            <td>{{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ t.stock.ticker }}</td>
+            <td>{{ t.side|upper }}</td>
+            <td>{{ t.quantity }}</td>
+            <td>{{ '%.2f'|format(t.price) }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body">
+    <h5>Recommended for you</h5>
+    {% if recs %}
+    <div class="row">
+      {% for s in recs %}
+      <div class="col-md-4">
+        <div class="card mb-2">
+          <div class="card-body">
+            <h6>{{ s.ticker }} — {{ s.name }}</h6>
+            <p class="text-muted">Sector: {{ s.sector }}</p>
+            <p>Price: {{ '%.2f'|format(s.price) }}</p>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.stock_detail', sid=s.id) }}">View</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Build some history (buy/sell) to get personalized picks.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

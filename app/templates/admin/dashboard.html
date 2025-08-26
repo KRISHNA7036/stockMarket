@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><h5>Users</h5><p class="display-6">{{ users }}</p></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h5>Stocks</h5><p class="display-6">{{ stocks }}</p></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h5>Trades</h5><p class="display-6">{{ trades }}</p></div></div></div>
+  <div class="col-md-3">
+   <form method="POST" action="{{ url_for('admin.advance') }}">
+    <button class="btn btn-warning w-100 mt-3">Advance Simulation</button>
+</form>
+
+  </div>
+</div>
+<h5>Recent Trades</h5>
+<table class="table table-striped">
+  <tr><th>Time</th><th>User</th><th>Stock</th><th>Side</th><th>Qty</th><th>Price</th></tr>
+  {% for t in recent %}
+  <tr>
+    <td>{{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td>{{ t.user.username }}</td>
+    <td>{{ t.stock.ticker }}</td>
+    <td>{{ t.side|upper }}</td>
+    <td>{{ t.quantity }}</td>
+    <td>{{ '%.2f'|format(t.price) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

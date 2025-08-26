@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h4>{{ s.ticker }} — {{ s.name }}</h4>
+        <p class="text-muted">Sector: {{ s.sector }}</p>
+        <p>Price: <strong>{{ '%.2f'|format(s.price) }}</strong></p>
+        <canvas id="priceChart"></canvas>
+        <script>
+          // Fake mini chart using random walk for illustration on client-side
+          const data = [{{ '%.2f'|format(s.price) }}];
+          for (let i=0; i<20; i++) { 
+            const last = data[data.length-1];
+            const next = Math.max(1, last * (1 + (Math.random()-0.5)/50));
+            data.push(next);
+          }
+          new Chart(document.getElementById('priceChart'), {
+            type: 'line',
+            data: { labels: data.map((_,i)=>i), datasets: [{ label: 'Simulated', data }] },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+          });
+        </script>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5>Trade</h5>
+        <div class="mb-2">
+          <a href="{{ url_for('main.stock_detail', sid=s.id, side='buy') }}" class="btn btn-success btn-sm">Buy</a>
+          <a href="{{ url_for('main.stock_detail', sid=s.id, side='sell') }}" class="btn btn-danger btn-sm">Sell</a>
+        </div>
+        <form method="POST">
+          {{ trade_form.hidden_tag() }}
+          <div class="row g-2">
+            <div class="col-auto">{{ trade_form.quantity.label }} {{ trade_form.quantity(class="form-control") }}</div>
+            <div class="col-auto">{{ trade_form.submit(class="btn btn-primary mt-4") }}</div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5>Comments</h5>
+        <form method="POST">
+          {{ comment_form.hidden_tag() }}
+          <div class="mb-2">{{ comment_form.body(class="form-control", placeholder="Share your thoughts...") }}</div>
+          {{ comment_form.submit(class="btn btn-outline-primary") }}
+        </form>
+        <hr>
+        {% for c in comments %}
+          <div class="mb-3">
+            <strong>{{ c.user.username }}</strong>
+            <span class="text-muted small">{{ c.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+            <div>{{ c.body }}</div>
+          </div>
+        {% else %}
+          <p class="text-muted">No comments yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Description</h5>
+        <p>{{ s.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

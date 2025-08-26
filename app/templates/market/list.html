@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Market</h3>
+<p class="text-muted">Prices are simulated and update on each visit.</p>
+<table class="table table-striped">
+  <tr><th>Ticker</th><th>Name</th><th>Sector</th><th>Price</th><th>Action</th></tr>
+  {% for s in stocks %}
+  <tr>
+    <td>{{ s.ticker }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.sector }}</td>
+    <td>{{ '%.2f'|format(s.price) }}</td>
+    <td><a class="btn btn-sm btn-primary" href="{{ url_for('main.stock_detail', sid=s.id) }}">Open</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
